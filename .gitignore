@@ -1,0 +1,17 @@
+# Compilación
+bin/
+obj/
+*.user
+*.suo
+.vs/
+packages/
+*.InstallLog
+InstallUtil.InstallLog
+
+# Paquete de despliegue (binarios + config con contraseñas)
+Despliegue/
+
+# Configuración real con contraseñas y secretos: NO se sube.
+# Copiar DTE_EnvioCorreo/App.config.example a DTE_EnvioCorreo/App.config y completar.
+DTE_EnvioCorreo/App.config
+*.exe.config

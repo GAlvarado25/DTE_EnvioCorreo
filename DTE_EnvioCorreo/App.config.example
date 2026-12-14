@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <startup>
+        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2" />
+    </startup>
+    <connectionStrings>
+        <add name="EVA"
+             connectionString="Server=10.10.10.7;Database=megabase_main;Uid=USUARIO;Pwd=CONTRASENA;SslMode=none;"
+             providerName="MySql.Data.MySqlClient" />
+    </connectionStrings>
+    <appSettings>
+        <!-- Intervalo de ejecución en milisegundos (60000 = 1 minuto) -->
+        <add key="IntervaloMs" value="10000" />
+        <!-- Raíz donde están los archivos: {RutaArchivos}\{sucursal}\{año}\{mes}\{numero_control}.pdf/.json -->
+        <add key="RutaArchivos" value="\\ena\Granados Cruz S.A de C.V\Archivos_MegaSistema\FEL-SV" />
+        <!-- Minutos que se espera a que aparezcan el PDF y JSON tras certificar antes de marcar SIN_ARCHIVO -->
+        <add key="MinutosEsperaArchivos" value="30" />
+        <!-- Máximo de intentos de envío por factura antes de dejar de reintentar -->
+        <add key="MaxIntentos" value="5" />
+        <!-- Solo procesa facturas certificadas a partir de esta fecha (evita enviar histórico) -->
+        <!-- PRODUCCIÓN: fecha y hora en que se publica el EVA sin correos con links y arranca este servicio.
+             Solo se envían documentos certificados desde esta hora (los anteriores ya recibieron el correo con links). -->
+        <add key="FechaInicio" value="2026-12-14 11:40" />
+        <!-- MODO PRUEBAS: si tiene valor, TODOS los correos van a esta dirección (nunca al cliente).
+             En producción va vacío. -->
+        <add key="CorreoPruebas" value="" />
+        <!-- Graph API -->
+        <add key="GraphClientId" value="CLIENT_ID" />
+        <add key="GraphClientSecret" value="SECRETO_GRAPH" />
+        <add key="GraphTenantId" value="TENANT_ID" />
+        <add key="CorreoRemitente" value="do-not-reply@mega-autoparts.com" />
+    </appSettings>
+</configuration>
